@@ -1,5 +1,5 @@
 Flask
-Flask-login
 Flask-SQLAlchemy
+Flask-Login
 Werkzeug
 gunicorn
