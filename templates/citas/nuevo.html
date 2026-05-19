@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4>Registrar Cita</h4>
+            </div>
+            <div class="card-body">
+                <form action="/citas/guardar" method="POST">
+                    <div class="mb-3">
+                        <label>Fecha</label>
+                        <input
+                            type="date"
+                            name="fecha"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Hora</label>
+                        <input
+                            type="time"
+                            name="hora"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Paciente</label>
+                        <select
+                            name="paciente"
+                            class="form-control"
+                            required
+                        >
+                            <option value="">
+                                Seleccione un paciente
+                            </option>
+
+                            {% for paciente in pacientes %}
+
+                            <option value="{{ paciente.nombre }}">
+                                {{ paciente.nombre }}
+                            </option>
+
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Médico</label>
+                        <select
+                            name="medico"
+                            class="form-control"
+                            required
+                        >
+                            <option value="">
+                                Seleccione un medico
+                            </option>
+                            {% for medico in medicos %}
+                            <option value="{{ medico.nombre }}">
+                                {{ medico.nombre }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Motivo</label>
+                        <textarea
+                            name="motivo"
+                            class="form-control"
+                            required
+                        ></textarea>
+                    </div>
+                    <button class="btn btn-success">
+                        Guardar Cita
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

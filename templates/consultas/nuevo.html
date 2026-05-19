@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4>Registrar Consulta</h4>
+            </div>
+            <div class="card-body">
+                <form action="/consultas/guardar" method="POST">
+                    <div class="mb-3">
+                        <label>Fecha</label>
+                        <input
+                            type="date"
+                            name="fecha"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Medico</label>
+                        <select
+                            name="id_medico"
+                            class="form-control"
+                            required
+                        >
+                            <option value="">
+                                Seleccione un medico
+                            </option>
+                            {% for medico in medicos %}
+                            <option value="{{ medico.id_medico }}">
+                                {{ medico.nombre }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Paciente</label>
+                        <select
+                            name="id_paciente"
+                            class="form-control"
+                            required
+                        >
+                            <option value="">
+                                Seleccione un paciente
+                            </option>
+                            {% for paciente in pacientes %}
+                            <option value="{{ paciente.id_paciente }}">
+                                {{ paciente.nombre }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+
+                        <label>Diagnostico</label>
+                        <textarea
+                            name="diagnostico"
+                            class="form-control"
+                            required
+                        ></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tratamiento</label>
+                        <textarea
+                            name="tratamiento"
+                            class="form-control"
+                            required
+                        ></textarea>
+                    </div>
+                    <button class="btn btn-success">
+                        Guardar Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

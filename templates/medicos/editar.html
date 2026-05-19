@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h4>Editar Medico</h4>
+            </div>
+            <div class="card-body">
+                <form action="/medicos/actualizar/{{ medico.id_medico }}" method="POST">
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input
+                            type="text"
+                            name="nombre"
+                            class="form-control"
+                            value="{{ medico.nombre }}"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Especialidad</label>
+                        <input
+                            type="text"
+                            name="especialidad"
+                            class="form-control"
+                            value="{{ medico.especialidad }}"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Telefono</label>
+                        <input
+                            type="text"
+                            name="telefono"
+                            class="form-control"
+                            value="{{ medico.telefono }}"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label>Correo</label>
+                        <input
+                            type="email"
+                            name="correo"
+                            class="form-control"
+                            value="{{ medico.correo }}"
+                            required
+                        >
+                    </div>
+                    <button class="btn btn-success">
+                        Actualizar Medico
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

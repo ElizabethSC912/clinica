@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center">
+    <div class="welcome-box mb-5">
+        <h1 class="mt-2">
+            Sistema de Gestion de Clinica Medica
+        </h1>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body p-4">
+                    <h4>Medicos</h4>
+
+                    <p class="mt-3">
+                        Gestion de medicos registrados
+                    </p>
+                    <a href="/medicos" class="btn btn-primary w-100 mt-3">
+                        Ingresar
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body p-4">
+                    <h4>Pacientes</h4>
+                    <p class="mt-3">
+                        Gestion de pacientes
+                    </p>
+                    <a href="/pacientes" class="btn btn-success w-100 mt-3">
+                        Ingresar
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body p-4">
+                    <h4>Consultas</h4>
+                    <p class="mt-3">
+                        Gestion de consultas medicas
+                    </p>
+                    <a href="/consultas" class="btn btn-primary w-100 mt-3">
+                        Ingresar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body p-4">
+                    <h4>Citas</h4>
+                    <p class="mt-3">
+                        Agenda de citas medicas
+                    </p>
+
+                    <a href="/citas" class="btn btn-success w-100 mt-3">
+                        Ingresar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

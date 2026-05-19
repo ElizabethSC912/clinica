@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4>Registrar Paciente</h4>
+            </div>
+            <div class="card-body">
+                <form action="/pacientes/guardar" method="POST">
+
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Edad</label>
+                        <input type="number" name="edad" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Direccion</label>
+                        <input type="text" name="direccion" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Telefono</label>
+                        <input type="text" name="telefono" class="form-control" required>
+                    </div>
+                    <button class="btn btn-success">
+                        Guardar Paciente
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

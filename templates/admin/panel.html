@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-5">
+    Panel Administrativo
+</h2>
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h4>Medicos</h4>
+                <h1 class="mt-3">
+                    {{ total_medicos }}
+                </h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h4>Pacientes</h4>
+                <h1 class="mt-3">
+                    {{ total_pacientes }}
+                </h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h4>Consultas</h4>
+                <h1 class="mt-3">
+                    {{ total_consultas }}
+                </h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h4>Citas</h4>
+                <h1 class="mt-3">
+                    {{ total_citas }}
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

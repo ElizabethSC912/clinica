@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h4>Editar Paciente</h4>
+            </div>
+            <div class="card-body">
+                <form action="/pacientes/actualizar/{{ paciente.id_paciente }}" method="POST">
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" class="form-control" value="{{ paciente.nombre }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Edad</label>
+                        <input type="number" name="edad" class="form-control" value="{{ paciente.edad }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Direccion</label>
+                        <input type="text" name="direccion" class="form-control" value="{{ paciente.direccion }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Telefono</label>
+                        <input type="text" name="telefono" class="form-control" value="{{ paciente.telefono }}" required>
+                    </div>
+                    <button class="btn btn-success">
+                        Actualizar Paciente
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
